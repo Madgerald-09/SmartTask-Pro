@@ -2,791 +2,1880 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Duolingo - The Free, Fun, and Effective Way to Learn</title>
-    
-    <!-- Using Nunito font to match Duolingo's rounded, friendly typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="Enterprise-grade Smart Task Management">
+    <link rel="icon" type="image/x-icon" href="img/sketch-3-todo-list-app-icon-template.png">
+    <title>SmartTask Pro</title>
 
     <style>
-        /* --- CSS VARIABLES & RESET --- */
+        /* 
+         * STYLE.CSS
+         * Modern, Responsive, Accessible, Theme-aware
+         */
         :root {
-            --green-light: #89E219;
-            --green: #58CC02;
-            --green-dark: #46a302;
-            --green-shadow: rgba(88, 204, 2, 0.4);
+            /* Core Colors */
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: rgba(79, 70, 229, 0.1);
+            --secondary: #ec4899;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --info: #3b82f6;
             
-            --blue-light: #4FC4F7;
-            --blue: #1CB0F6;
-            --blue-dark: #1899D6;
+            /* Backgrounds & Text */
+            --bg-body: #f3f4f6;
+            --bg-card: #ffffff;
+            --bg-sidebar: #ffffff;
+            --bg-input: #f9fafb;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
             
-            --red-light: #FF7B7B;
-            --red: #FF4B4B;
-            --red-dark: #D42C2C;
-
-            --grey-dark: #3C3C3C;
-            --grey-light: #E5E5E5;
-            --white: #ffffff;
-            --off-white: #F7F7F7;
+            /* Spacing & Radius */
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 9999px;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
             
-            --border-radius: 16px;
-            --btn-border-radius: 12px;
+            /* Typography */
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: "SF Mono", "Roboto Mono", monospace;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        /* Dark Mode (Applied via JS class) */
+        body.dark-mode {
+            --bg-body: #111827;
+            --bg-card: #1f2937;
+            --bg-sidebar: #1f2937;
+            --bg-input: #374151;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --border-color: #374151;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+            --primary-light: rgba(79, 70, 229, 0.2);
         }
 
+        /* Reset & Base */
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
         body {
-            font-family: 'Nunito', sans-serif;
-            color: var(--grey-dark);
-            background-color: var(--white);
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-        }
-
-        a {
-            text-decoration: none;
-            color: var(--grey-dark);
-            font-weight: 700;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        /* --- UI COMPONENTS --- */
-        
-        /* The Signature 3D Button Style */
-        .btn {
-            display: inline-block;
-            padding: 0.8rem 1.5rem;
-            font-size: 1rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            border-radius: var(--btn-border-radius);
-            cursor: pointer;
-            border: 2px solid transparent;
-            border-bottom-width: 4px; /* Creates 3D depth */
-            transition: all 0.1s ease;
-            text-align: center;
-        }
-
-        .btn-green {
-            background-color: var(--green);
-            border-color: var(--green); /* Top/Left/Right */
-            border-bottom-color: var(--green-dark); /* Shadow at bottom */
-            color: var(--white);
-        }
-
-        .btn-green:hover {
-            background-color: var(--green-light);
-            border-color: var(--green-light);
-            border-bottom-color: var(--green-dark);
-        }
-
-        .btn-green:active {
-            transform: translateY(2px); /* Press down effect */
-            border-bottom-width: 2px;
-        }
-
-        .btn-blue {
-            background-color: var(--blue);
-            border-color: var(--blue);
-            border-bottom-color: var(--blue-dark);
-            color: var(--white);
-        }
-
-        .btn-blue:hover {
-            background-color: var(--blue-light);
-            border-color: var(--blue-light);
-            border-bottom-color: var(--blue-dark);
-        }
-
-        .btn-blue:active {
-            transform: translateY(2px);
-            border-bottom-width: 2px;
-        }
-
-        .btn-outline {
-            background: transparent;
-            border: 2px solid var(--grey-dark);
-            border-bottom-width: 4px;
-            border-bottom-color: var(--grey-dark);
-            color: var(--grey-dark);
-        }
-
-        .btn-outline:hover {
-            background-color: var(--grey-light);
-            border-color: var(--grey-dark);
-        }
-
-        .btn-outline:active {
-            transform: translateY(2px);
-            border-bottom-width: 2px;
-        }
-
-        /* Container */
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 20px;
-        }
-
-        /* --- HEADER / NAVBAR --- */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            background-color: var(--white);
-            border-bottom: 2px solid var(--grey-light);
-            height: 70px;
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            width: 100%;
-        }
-
-        .logo {
-            font-size: 2rem;
-            font-weight: 800;
-            color: var(--green);
-            letter-spacing: -1px;
-        }
-
-        /* Desktop Nav */
-        .nav-links {
-            display: flex;
-            gap: 20px;
-        }
-        
-        .nav-links li a {
-            font-size: 1rem;
-            color: var(--grey-dark);
-        }
-
-        .nav-links li a:hover {
-            color: var(--green);
-        }
-
-        .nav-actions {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .site-btn {
-            padding: 0.5rem 1rem;
-            font-size: 0.9rem;
-        }
-
-        /* Mobile Menu Toggle */
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* --- HERO SECTION --- */
-        .hero {
-            padding: 60px 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-            min-height: 500px;
-        }
-
-        .hero-content {
-            flex: 1;
-            max-width: 500px;
-        }
-
-        .hero h1 {
-            font-size: 3rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            color: var(--grey-dark);
-        }
-
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            color: var(--grey-dark);
-        }
-
-        /* Language Dropdown */
-        .dropdown-container {
-            position: relative;
-            margin-bottom: 20px;
-        }
-
-        .dropdown-btn {
-            width: 100%;
-            max-width: 300px;
-            background: var(--white);
-            border: 2px solid var(--grey-dark);
-            border-bottom-width: 4px;
-            border-radius: var(--btn-border-radius);
-            padding: 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .dropdown-btn:active, .dropdown-btn.active {
-            transform: translateY(2px);
-            border-bottom-width: 2px;
-        }
-
-        .flag-icon {
-            margin-right: 10px;
-            font-size: 1.2rem;
-        }
-
-        /* Dropdown List */
-        .dropdown-menu {
-            position: absolute;
-            top: 110%;
-            left: 0;
-            width: 100%;
-            max-width: 300px;
-            background: var(--white);
-            border: 2px solid var(--grey-light);
-            border-radius: var(--border-radius);
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            display: none; /* Hidden by default */
-            z-index: 10;
+            font-family: var(--font-sans);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            height: 100vh;
             overflow: hidden;
-        }
-
-        .dropdown-menu.show {
-            display: block;
-            animation: fadeIn 0.2s ease;
-        }
-
-        .dropdown-item {
-            padding: 12px 15px;
-            cursor: pointer;
-            font-weight: 700;
             display: flex;
-            align-items: center;
-            transition: background 0.2s;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        .dropdown-item:hover {
-            background-color: var(--off-white);
-        }
+        /* Typography Utilities */
+        h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+        .text-sm { font-size: 0.875rem; }
+        .text-xs { font-size: 0.75rem; }
+        .font-bold { font-weight: 600; }
+        .text-muted { color: var(--text-muted); }
+        .truncate { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        .hero-image {
-            flex: 1;
+        /* LOGIN SCREEN */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-body);
+            z-index: 2000;
             display: flex;
             justify-content: center;
-            position: relative;
-        }
-
-        .hero-illustration {
-            max-width: 100%;
-            height: auto;
-            /* Simple bounce animation to mimic Duo floating */
-            animation: float 3s ease-in-out infinite;
-        }
-
-        /* --- FEATURES SECTION --- */
-        .features {
-            background-color: var(--off-white);
-            padding: 80px 0;
-        }
-
-        .feature-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 40px;
             align-items: center;
+            flex-direction: column;
+            padding: 2rem;
+        }
+        .login-card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+        .login-card h1 { color: var(--primary); margin-bottom: 0.5rem; }
+        .login-card p { color: var(--text-muted); margin-bottom: 2rem; }
+        
+        .user-preview {
+            width: 80px; height: 80px;
+            border-radius: 50%;
+            background: var(--bg-input);
+            margin: 0 auto 1.5rem auto;
+            border: 2px dashed var(--border-color);
+            display: grid; place-items: center;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .user-preview:hover { border-color: var(--primary); }
+        .user-preview img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .login-form input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            border-radius: var(--radius-sm);
+            margin-bottom: 1rem;
+        }
+        .btn-full { width: 100%; background: var(--primary); color: white; border: none; padding: 1rem; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; font-size: 1rem; }
+        .btn-full:hover { background: var(--primary-hover); }
+        
+        .google-btn {
+            width: 100%;
+            background: white;
+            color: #333;
+            border: 1px solid #ddd;
+            padding: 0.9rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+        .google-btn:hover { background: #f9fafb; }
+
+        /* Layout Structure */
+        #app {
+            display: none; /* Hidden until login */
+            flex: 1;
+            width: 100%;
+            height: 100%;
         }
 
-        .feature-card {
-            background: var(--white);
-            border: 2px solid var(--grey-light);
-            border-bottom-width: 6px; /* 3D effect for card */
-            border-radius: var(--border-radius);
-            padding: 30px;
-            transition: transform 0.2s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--blue-light);
-        }
-
-        .feature-card h3 {
-            font-size: 1.8rem;
-            margin-bottom: 10px;
-            color: var(--blue);
-        }
-
-        .feature-card p {
-            font-size: 1.1rem;
-            color: var(--grey-dark);
-        }
-
-        .feature-large {
+        /* Sidebar (Desktop) / Nav (Mobile) */
+        aside {
+            width: 260px;
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            padding: 1.5rem 1rem;
+            z-index: 1000;
+            transition: transform 0.3s ease;
         }
 
-        .feature-large h2 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 20px;
-        }
-
-        .feature-large ul {
-            margin-top: 20px;
-        }
-
-        .feature-large li {
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-bottom: 15px;
+        .brand {
             display: flex;
             align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+            padding: 0 0.5rem;
         }
-
-        .check-icon {
-            color: var(--green);
-            margin-right: 10px;
-            font-size: 1.4rem;
-            font-weight: 900;
-        }
-
-        /* --- POPULAR SECTION --- */
-        .popular-section {
-            padding: 80px 0;
-            text-align: center;
-        }
-
-        .popular-header {
-            margin-bottom: 40px;
-        }
-
-        .popular-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 10px;
-        }
-
-        .language-bubbles {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
-        }
-
-        .lang-bubble {
-            background: var(--white);
-            border: 2px solid var(--grey-light);
-            border-bottom-width: 6px;
-            border-radius: 50px; /* Pill shape */
-            padding: 15px 30px;
-            font-weight: 700;
-            font-size: 1.1rem;
+        .brand-icon { width: 32px; height: 32px; background: var(--primary); border-radius: 8px; display: grid; place-items: center; color: white; }
+        
+        nav button {
+            width: 100%;
+            text-align: left;
+            background: none;
+            border: none;
+            padding: 0.85rem 1rem;
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
             cursor: pointer;
-            transition: all 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.2s;
+            margin-bottom: 0.25rem;
+            font-size: 0.95rem;
+        }
+        nav button:hover { background: var(--bg-input); color: var(--text-main); }
+        nav button.active { background: var(--primary); color: white; }
+        nav button svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        nav button#nav-settings {
+            margin-top: auto;
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+        nav button#nav-settings:hover {
+            background: var(--primary);
+            color: white;
         }
 
-        .lang-bubble:hover {
-            border-color: var(--green);
-            color: var(--green);
+        /* Main Content */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
         }
 
-        .lang-bubble:active {
-            transform: translateY(2px);
-            border-bottom-width: 4px;
-        }
-
-        /* --- CTA BOTTOM --- */
-        .bottom-cta {
-            background-color: var(--green);
-            padding: 80px 0;
-            text-align: center;
-            color: var(--white);
-            border-bottom: 6px solid var(--green-dark);
-        }
-
-        .bottom-cta h2 {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            background-color: var(--off-white);
-            padding: 60px 0 20px;
-            border-top: 2px solid var(--grey-light);
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-col h4 {
-            font-size: 1rem;
-            margin-bottom: 15px;
-            color: var(--grey-dark);
-        }
-
-        .footer-col ul li {
-            margin-bottom: 10px;
-        }
-
-        .footer-col ul li a {
-            font-weight: 600;
-            color: #777;
-            font-size: 0.9rem;
-        }
-
-        .footer-col ul li a:hover {
-            color: var(--green);
-        }
-
-        .footer-bottom {
+        header {
+            padding: 1rem 2rem;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
             display: flex;
             justify-content: space-between;
             align-items: center;
+        }
+
+        .header-left h2 { font-size: 1.25rem; }
+        .date-display { font-size: 0.875rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+        .header-actions { display: flex; gap: 0.75rem; align-items: center; }
+        
+        .btn-icon {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: 0.2s;
+        }
+        .btn-icon:hover { color: var(--primary); border-color: var(--primary); }
+
+        .content-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* Views Container */
+        .view-section { display: none; animation: fadeIn 0.3s ease; }
+        .view-section.active { display: block; }
+
+        /* Smart Assistant Panel */
+        .smart-assistant {
+            background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+        .assistant-content h4 { font-size: 0.95rem; margin-bottom: 0.25rem; }
+        .assistant-content p { font-size: 0.85rem; opacity: 0.9; }
+
+        /* Task Creation Bar */
+        .task-input-bar {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column; 
+            gap: 1rem;
+            border: 1px solid var(--border-color);
+        }
+        @media(min-width: 768px) {
+            .task-input-bar { flex-direction: row; align-items: center; flex-wrap: wrap;}
+        }
+        
+        .input-group { flex: 2; min-width: 200px; position: relative; }
+        .input-main {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            color: var(--text-main);
+        }
+        .input-main::placeholder { color: var(--text-muted); opacity: 0.6; }
+        
+        .task-options { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+        
+        .pill-select, .pill-input {
+            padding: 0.5rem 0.9rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
             font-size: 0.8rem;
-            color: #999;
-            margin-top: 40px;
+            cursor: pointer;
+            color: var(--text-muted);
+            font-family: inherit;
+        }
+        
+        input[type="date"].pill-input, input[type="time"].pill-input {
+            padding: 0.5rem;
+        }
+        .pill-select:hover, .pill-input:hover { border-color: var(--primary); color: var(--primary); }
+
+        .btn-add {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+            transition: transform 0.2s;
+            flex-shrink: 0;
+        }
+        .btn-add:active { transform: scale(0.95); }
+
+        /* Task List */
+        .task-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .task-item {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+            position: relative;
+            user-select: none;
+        }
+        .task-item:hover { border-color: var(--primary); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+        .task-item.completed .task-title { text-decoration: line-through; color: var(--text-muted); }
+        .task-item.overdue { border-left: 4px solid var(--danger); }
+        
+        .checkbox {
+            width: 22px; height: 22px;
+            border: 2px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            display: grid; place-items: center;
+            flex-shrink: 0;
+        }
+        .task-item.completed .checkbox { background: var(--success); border-color: var(--success); }
+        .checkbox svg { width: 14px; height: 14px; color: white; display: none; }
+        .task-item.completed .checkbox svg { display: block; }
+
+        .task-content { flex: 1; min-width: 0; }
+        .task-title { font-weight: 500; margin-bottom: 0.25rem; }
+        .task-meta { display: flex; gap: 0.75rem; font-size: 0.75rem; color: var(--text-muted); flex-wrap: wrap; }
+        .meta-tag { display: flex; align-items: center; gap: 0.25rem; }
+        
+        .priority-badge {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: var(--text-muted);
+        }
+        .p-high { background: var(--danger); }
+        .p-med { background: var(--warning); }
+        .p-low { background: var(--success); }
+
+        .task-actions { display: flex; gap: 0.5rem; opacity: 0; transition: opacity 0.2s; }
+        .task-item:hover .task-actions { opacity: 1; }
+        .action-btn { 
+            background: none; 
+            border: none; 
+            color: var(--text-muted); 
+            cursor: pointer; 
+            padding: 6px; 
+            font-size: 1.1rem;
+        }
+        .action-btn:hover { color: var(--primary); }
+        .action-btn.delete:hover { color: var(--danger); }
+
+        /* Kanban Board */
+        .kanban-board {
+            display: flex;
+            gap: 1.5rem;
+            height: 100%;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+        }
+        .kanban-col {
+            flex: 0 0 320px;
+            background: var(--bg-input);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-color);
+            height: 100%;
+        }
+        .col-header {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+        }
+        .col-count { background: rgba(0,0,0,0.05); padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
+        
+        /* Calendar View */
+        .calendar-header-control {
+            display: flex; justify-content: space-between; margin-bottom: 1rem; align-items: center;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 1px;
+            background: var(--border-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .cal-cell {
+            background: var(--bg-card);
+            min-height: 100px;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .cal-cell:hover { background: var(--bg-input); } /* Same as requested for Settings */
+        .cal-cell.today { background: rgba(79, 70, 229, 0.05); }
+        .cal-header { text-align: center; padding: 0.75rem; background: var(--bg-card); font-weight: 600; font-size: 0.875rem; }
+        .cal-date { font-size: 0.85rem; font-weight: 500; margin-bottom: 0.5rem; display: block; }
+        .cal-task-dot {
+            height: 6px; width: 6px; border-radius: 50%; background: var(--primary);
+            display: inline-block; margin-right: 2px;
         }
 
-        /* --- ANIMATIONS --- */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-15px); }
-            100% { transform: translateY(0px); }
+        /* Stats / Dashboard */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem; }
+        .stat-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+        .stat-val { font-size: 2.5rem; font-weight: 700; color: var(--primary); margin: 0.5rem 0; }
+        .chart-container {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+        .progress-bar { height: 10px; background: var(--bg-input); border-radius: 5px; overflow: hidden; margin-top: 0.5rem; }
+        .progress-fill { height: 100%; background: var(--success); transition: width 0.5s ease; }
+
+        /* Modals & Overlays */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 100;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.2s;
+        }
+        .modal-overlay.open { opacity: 1; pointer-events: auto; }
+        
+        .modal {
+            background: var(--bg-card);
+            width: 90%; max-width: 500px;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transform: translateY(20px);
+            transition: transform 0.2s;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-overlay.open .modal { transform: translateY(0); }
+        
+        .form-group { margin-bottom: 1rem; }
+        .form-label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 500; }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+        .form-row { display: flex; gap: 1rem; }
+        .modal-footer { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1.5rem; }
+
+        .btn { padding: 0.7rem 1.4rem; border-radius: var(--radius-sm); border: none; font-weight: 500; cursor: pointer; font-size: 0.9rem; }
+        .btn-secondary { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-primary { background: var(--primary); color: white; }
+
+        /* Focus Mode */
+        #focus-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-body);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        #focus-overlay.active { display: flex; }
+        .timer-display { font-size: 6rem; font-weight: 700; font-family: var(--font-mono); color: var(--text-main); }
+        .focus-task { font-size: 1.5rem; margin-bottom: 2rem; max-width: 600px; }
+
+        /* Toast Notifications */
+        .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 300; display: flex; flex-direction: column; gap: 10px; }
+        .toast {
+            background: var(--bg-card);
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-lg);
+            display: flex; align-items: center; gap: 1rem;
+            animation: slideIn 0.3s ease;
+            max-width: 350px;
+        }
+        .toast.success { border-color: var(--success); }
+        .toast.error { border-color: var(--danger); }
+
+        /* --- SETTINGS PANEL STYLES (New) --- */
+        .settings-panel {
+            background: var(--bg-card); /* Matches App BG */
+            width: 100%;
+            max-width: 500px;
+            border-radius: var(--radius-lg);
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .settings-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .settings-body {
+            flex: 1;
+            overflow-y: auto;
+            padding-bottom: 2rem;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-5px); }
-            to { opacity: 1; transform: translateY(0); }
+        .settings-section-title {
+            padding: 1rem 1.5rem 0.5rem;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--primary);
+            font-weight: 700;
         }
 
-        /* --- RESPONSIVE MEDIA QUERIES --- */
+        .settings-item {
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--bg-card);
+            transition: background 0.2s;
+            cursor: default;
+        }
+        
+        /* The requested Calendar Hover Effect */
+        .settings-item:hover {
+            background: var(--bg-input);
+        }
+
+        .settings-label {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+        .settings-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+        
+        .settings-control {
+            display: flex;
+            align-items: center;
+            min-width: 100px;
+            justify-content: flex-end;
+        }
+
+        /* Toggle Switch */
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--border-color);
+            transition: .4s;
+            border-radius: 24px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        /* Settings Select */
+        .settings-select {
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-color);
+            background: var(--bg-input);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            max-width: 140px;
+        }
+
+        .settings-footer {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+        
+        /* Mobile Adjustments */
         @media (max-width: 768px) {
-            .hero {
-                flex-direction: column;
-                text-align: center;
-                padding-top: 20px;
-            }
-
-            .hero h1 {
-                font-size: 2.2rem;
-            }
-
-            .nav-links {
-                display: none; /* Hide desktop nav */
-                position: absolute;
-                top: 70px;
-                left: 0;
-                width: 100%;
-                background: var(--white);
-                flex-direction: column;
-                padding: 20px;
-                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
-                gap: 15px;
-                text-align: center;
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .site-btn.desktop-only {
-                display: none;
-            }
-
-            .feature-grid {
-                grid-template-columns: 1fr;
-            }
+            aside { position: fixed; left: -260px; height: 100%; box-shadow: var(--shadow-lg); }
+            aside.open { transform: translateX(260px); }
+            main { margin-left: 0; }
+            .header-left h2 { font-size: 1.1rem; }
+            .content-scroll { padding: 1rem; }
+            .task-actions { opacity: 1; } 
+            .cal-cell { min-height: 60px; padding: 2px; }
+            .cal-date { font-size: 0.7rem; }
+            .cal-task-dot { width: 4px; height: 4px; }
+            .mobile-menu-btn { display: block !important; }
         }
+        .mobile-menu-btn { display: none; margin-right: 1rem; background: none; border: none; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <!-- Header -->
-    <header>
-        <div class="container nav-container">
-            <a href="#" class="logo">duolingo</a>
+    <!-- LOGIN SCREEN -->
+    <div id="login-screen">
+        <div class="login-card">
+            <div class="brand" style="justify-content: center; margin-bottom: 1rem;">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                </div>
+                <span class="font-bold" style="font-size: 1.5rem;">SmartTask</span>
+            </div>
+            <p>Welcome back! Please login to continue.</p>
             
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#">Why Duolingo?</a></li>
-                <li><a href="#">Schools</a></li>
-                <li><a href="#">Business</a></li>
-                <li><a href="#">Math</a></li>
-            </ul>
+            <button class="google-btn" onclick="app.auth.googleLogin()">
+                <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                Continue with Google
+            </button>
 
-            <div class="nav-actions">
-                <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
-                <a href="#" class="site-btn btn desktop-only" style="border:none; padding-left:0;">SITE LANGUAGE:</a>
-                <a href="#" class="site-btn btn" style="border:none;">LOGIN</a>
-                <a href="#" class="site-btn btn btn-green">GET STARTED</a>
+            <div style="display: flex; align-items: center; margin: 1.5rem 0; color: var(--text-muted);">
+                <span style="flex: 1; height: 1px; background: var(--border-color);"></span>
+                <span style="padding: 0 0.5rem; font-size: 0.8rem;">OR</span>
+                <span style="flex: 1; height: 1px; background: var(--border-color);"></span>
+            </div>
+
+            <div class="login-form">
+                <input type="text" id="login-name" placeholder="Your Full Name" autocomplete="off">
+                <input type="file" id="login-photo-input" accept="image/*" style="display: none;" onchange="app.auth.handlePhotoUpload(this)">
+                <div class="user-preview" onclick="document.getElementById('login-photo-input').click()">
+                    <img id="login-photo-preview" src="" style="display: none;">
+                    <span id="login-upload-icon" style="font-size: 2rem; color: var(--text-muted);">+</span>
+                </div>
+                <button class="btn-full" onclick="app.auth.manualLogin()">Enter Workspace</button>
             </div>
         </div>
-    </header>
+    </div>
 
-    <main>
-        <!-- Hero Section -->
-        <section class="container hero">
-            <div class="hero-content">
-                <h1>The free, fun, and effective way to learn a language!</h1>
+    <!-- APP CONTAINER -->
+    <div id="app">
+        <!-- SIDEBAR -->
+        <aside id="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+                </div>
+                <span class="font-bold" style="font-size: 1.2rem;">SmartTask</span>
+            </div>
+
+            <nav>
+                <button onclick="app.router.navigate('list')" class="active" id="nav-list">
+                    <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+                    My Tasks
+                </button>
+                <button onclick="app.router.navigate('kanban')" id="nav-kanban">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+                    Board
+                </button>
+                <button onclick="app.router.navigate('calendar')" id="nav-calendar">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                    Calendar
+                </button>
+                <button onclick="app.router.navigate('analytics')" id="nav-analytics">
+                    <svg viewBox="0 0 24 24"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+                    Productivity
+                </button>
                 
-                <div class="dropdown-container">
-                    <div class="dropdown-btn" id="langDropdownBtn">
-                        <span id="selectedLang">I want to learn...</span>
-                        <span class="arrow">▼</span>
+                <!-- Settings Button with Distinct Style -->
+                <button id="nav-settings" onclick="app.ui.openSettings()">
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+                    Settings
+                </button>
+            </nav>
+        </aside>
+
+        <!-- MAIN -->
+        <main>
+            <header>
+                <div class="header-left" style="display: flex; align-items: center;">
+                    <button class="mobile-menu-btn" onclick="document.getElementById('sidebar').classList.toggle('open')">
+                        <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                    </button>
+                    <div>
+                        <h2 id="page-title">My Tasks</h2>
+                        <span class="date-display" id="current-date">Loading date...</span>
                     </div>
-                    <div class="dropdown-menu" id="langMenu">
-                        <!-- Populated by JS -->
+                </div>
+                <div class="header-actions">
+                    <button class="btn-icon" title="Focus Mode" onclick="app.focus.start()">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+                    </button>
+                    <div id="user-avatar" class="btn-icon" style="color: var(--primary); font-weight: bold; padding: 0; overflow: hidden; width: 36px; height: 36px;">ME</div>
+                </div>
+            </header>
+
+            <div class="content-scroll">
+                
+                <!-- LIST VIEW -->
+                <div id="view-list" class="view-section active">
+                    <!-- Smart Assistant -->
+                    <div id="smart-assistant" class="smart-assistant" style="display: none;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+                        <div class="assistant-content">
+                            <h4 id="assistant-title">Productivity Tip</h4>
+                            <p id="assistant-msg">You're doing great! Keep it up.</p>
+                        </div>
+                    </div>
+
+                    <!-- Task Input -->
+                    <div class="task-input-bar">
+                        <div class="input-group">
+                            <input type="text" class="input-main" id="new-task-title" placeholder="Add a task..." autocomplete="off">
+                        </div>
+                        <div class="task-options">
+                            <input type="date" id="new-task-date" class="pill-input">
+                            <input type="time" id="new-task-time" class="pill-input">
+                            <select id="new-task-priority" class="pill-select">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="urgent">Urgent</option>
+                            </select>
+                            <select id="new-task-cat" class="pill-select">
+                                <option value="general">General</option>
+                                <option value="work">Work</option>
+                                <option value="personal">Personal</option>
+                                <option value="study">Study</option>
+                            </select>
+                        </div>
+                        <button class="btn-add" onclick="app.tasks.addFromInput()">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        </button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; overflow-x: auto; padding-bottom: 5px;">
+                        <button class="pill-select" onclick="app.tasks.setFilter('all')" id="filter-all">All</button>
+                        <button class="pill-select" onclick="app.tasks.setFilter('today')" id="filter-today">Today</button>
+                        <button class="pill-select" onclick="app.tasks.setFilter('upcoming')" id="filter-upcoming">Upcoming</button>
+                        <button class="pill-select" onclick="app.tasks.setFilter('overdue')" id="filter-overdue">Overdue</button>
+                    </div>
+
+                    <!-- List -->
+                    <div id="task-list-container" class="task-list">
+                        <!-- Tasks injected here -->
                     </div>
                 </div>
 
-                <a href="#" class="btn btn-green" style="width: 100%; max-width: 300px; font-size: 1.1rem;">GET STARTED</a>
-                
-                <div style="margin-top: 20px; font-size: 0.9rem; color: #777;">
-                    *Super fun, trust us.*
+                <!-- KANBAN VIEW -->
+                <div id="view-kanban" class="view-section">
+                    <div class="kanban-board" id="kanban-container">
+                        <!-- Columns injected here -->
+                    </div>
                 </div>
+
+                <!-- CALENDAR VIEW -->
+                <div id="view-calendar" class="view-section">
+                    <div class="calendar-header-control">
+                        <button class="btn btn-secondary" onclick="app.calendar.changeMonth(-1)">&larr; Prev</button>
+                        <h3 id="cal-month-year">Month Year</h3>
+                        <button class="btn btn-secondary" onclick="app.calendar.changeMonth(1)">Next &rarr;</button>
+                    </div>
+                    <div class="calendar-grid" id="calendar-grid">
+                        <!-- Calendar cells injected here -->
+                    </div>
+                </div>
+
+                <!-- ANALYTICS VIEW -->
+                <div id="view-analytics" class="view-section">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Tasks</h3>
+                            <div class="stat-val" id="stat-total">0</div>
+                            <p class="text-xs text-muted">Active in workspace</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Completed</h3>
+                            <div class="stat-val" id="stat-completed" style="color: var(--success);">0</div>
+                            <p class="text-xs text-muted">Tasks finished</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Streak</h3>
+                            <div class="stat-val" id="stat-streak" style="color: var(--warning);">0</div>
+                            <p class="text-xs text-muted">Days in a row</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <h3>Completion Rate</h3>
+                        <div class="progress-bar" style="height: 20px; border-radius: 10px;">
+                            <div class="progress-fill" id="stat-progress" style="width: 0%"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <div>
+                                <span class="text-sm font-bold">Weekly Productivity</span>
+                                <p class="text-xs text-muted">Tasks completed per day</p>
+                            </div>
+                            <div style="display: flex; gap: 5px; align-items: flex-end; height: 50px;">
+                                <div style="width: 10px; height: 30%; background: var(--primary); border-radius: 2px;" title="Mon"></div>
+                                <div style="width: 10px; height: 60%; background: var(--primary); border-radius: 2px;" title="Tue"></div>
+                                <div style="width: 10px; height: 40%; background: var(--primary); border-radius: 2px;" title="Wed"></div>
+                                <div style="width: 10px; height: 80%; background: var(--primary); border-radius: 2px;" title="Thu"></div>
+                                <div style="width: 10px; height: 50%; background: var(--primary); border-radius: 2px;" title="Fri"></div>
+                                <div style="width: 10px; height: 20%; background: var(--primary); border-radius: 2px;" title="Sat"></div>
+                                <div style="width: 10px; height: 10%; background: var(--primary); border-radius: 2px;" title="Sun"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h3>Settings</h3>
+                <button class="btn-icon" onclick="app.ui.closeSettings()" style="border:none; background:transparent;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
             </div>
             
-            <div class="hero-image">
-                <!-- Using a placeholder image but applying CSS to make it look like the mascot -->
-                <img src="https://picsum.photos/seed/duoowl/400/400" alt="Duo Mascot" class="hero-illustration" style="border-radius: 50%; border: 4px solid var(--green); width: 350px; height: 350px; object-fit: cover;">
-            </div>
-        </section>
+            <div class="settings-body">
+                <!-- General Section -->
+                <div class="settings-section-title">General</div>
+                
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Theme</div>
+                        <div class="settings-desc">Appearance preference</div>
+                    </div>
+                    <div class="settings-control">
+                        <select id="theme-select" class="settings-select" onchange="app.store.setTheme(this.value)">
+                            <option value="system">System Default</option>
+                            <option value="light">Light Mode</option>
+                            <option value="dark">Dark Mode</option>
+                        </select>
+                    </div>
+                </div>
 
-        <!-- Features Section -->
-        <section class="features">
-            <div class="container feature-grid">
-                <div class="feature-card">
-                    <h3>Effectiveness</h3>
-                    <p>Personalized learning combined with frequent tests helps you remember what you've learned.</p>
-                    <div style="margin-top: 20px; text-align: center;">
-                         <!-- Simple CSS Bar Chart visualization -->
-                         <div style="height: 20px; background: #eee; border-radius: 10px; overflow: hidden; margin-bottom: 10px;">
-                             <div style="width: 85%; height: 100%; background: var(--green);"></div>
-                         </div>
-                         <span style="font-size: 0.8rem; font-weight: 700;">34 hours of Duolingo = 1 university semester</span>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Remove Ads</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Status bar</div>
+                        <div class="settings-desc">Disabled</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Confirm finishing tasks</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Found in clipboard</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">List to show at startup</div>
+                    </div>
+                    <div class="settings-control">
+                        <select class="settings-select"><option>All Lists</option></select>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">First day of week</div>
+                    </div>
+                    <div class="settings-control">
+                        <select class="settings-select"><option>Sunday</option></select>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Time format</div>
+                    </div>
+                    <div class="settings-control">
+                        <select class="settings-select"><option>12 - hour</option></select>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Sort order</div>
+                    </div>
+                    <div class="settings-control">
+                        <select class="settings-select"><option>Priority</option><option>Date</option></select>
+                    </div>
+                </div>
+
+                <!-- Notifications Section -->
+                <div class="settings-section-title">Notifications</div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Sound</div>
+                    </div>
+                    <div class="settings-control">
+                        <select class="settings-select"><option>Whistle (Default)</option></select>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Voice</div>
+                        <div class="settings-desc">Use system TTS</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Vibration</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Task notification</div>
+                    </div>
+                    <div class="settings-control">
+                        <select class="settings-select"><option>On time</option></select>
+                    </div>
+                </div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Day summary</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                </div>
+
+                <!-- Sync Section -->
+                <div class="settings-section-title">Sync</div>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Syncing with Google</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
                     </div>
                 </div>
                 
-                <div class="feature-large">
-                    <h2>Stay motivated</h2>
-                    <p>We make it easy to form a habit of language learning, with game-like features, fun challenges, and reminders from our friendly mascot, Duo.</p>
-                    
-                    <ul>
-                        <li><span class="check-icon">✓</span> Earn points</li>
-                        <li><span class="check-icon">✓</span> Race against the clock</li>
-                        <li><span class="check-icon">✓</span> Level up</li>
-                    </ul>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Google Account</div>
+                        <div class="settings-desc">Not set</div>
+                    </div>
+                    <div class="settings-control">
+                        <button class="btn btn-secondary" style="font-size:0.8rem;">Login</button>
+                    </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Popular Languages -->
-        <section class="popular-section container">
-            <div class="popular-header">
-                <h2>Choose a language</h2>
-                <p>With our free mobile app or web and everyone in between.</p>
-            </div>
-            
-            <div class="language-bubbles">
-                <div class="lang-bubble">🇪🇸 Spanish</div>
-                <div class="lang-bubble">🇫🇷 French</div>
-                <div class="lang-bubble">🇯🇵 Japanese</div>
-                <div class="lang-bubble">🇩🇪 German</div>
-                <div class="lang-bubble">🇮🇹 Italian</div>
-                <div class="lang-bubble">🇰🇷 Korean</div>
-                <div class="lang-bubble">🇨🇳 Chinese</div>
-                <div class="lang-bubble">🇷🇺 Russian</div>
-                <div class="lang-bubble">🇵🇹 Portuguese</div>
-                <div class="lang-bubble">🇮🇳 Hindi</div>
-            </div>
-        </section>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Sync mode</div>
+                    </div>
+                    <div class="settings-control">
+                        <select class="settings-select"><option>Sync disabled</option></select>
+                    </div>
+                </div>
 
-        <!-- Bottom CTA -->
-        <section class="bottom-cta">
-            <div class="container">
-                <h2>Learning a language on Duolingo is completely free!</h2>
-                <a href="#" class="btn btn-blue" style="font-size: 1.2rem; padding: 1rem 2.5rem; background: white; color: var(--blue); border-bottom-color: #ccc;">START LEARNING</a>
-            </div>
-        </section>
-    </main>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Quick task bar</div>
+                    </div>
+                    <div class="settings-control">
+                        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+                    </div>
+                </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <h4>Duolingo</h4>
-                    <ul>
-                        <li><a href="#">About Us</a></li>
-                        <li><a href="#">Careers</a></li>
-                        <li><a href="#">Blog</a></li>
-                        <li><a href="#">Privacy</a></li>
-                        <li><a href="#">Terms</a></li>
-                    </ul>
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Default due date</div>
+                    </div>
+                    <div class="settings-control">
+                        <select class="settings-select"><option>No date</option></select>
+                    </div>
                 </div>
-                <div class="footer-col">
-                    <h4>Product</h4>
-                    <ul>
-                        <li><a href="#">Courses</a></li>
-                        <li><a href="#">Schools</a></li>
-                        <li><a href="#">Math</a></li>
-                        <li><a href="#">Duolingo ABC</a></li>
-                        <li><a href="#">Duolingo English Test</a></li>
-                    </ul>
+
+                <!-- About Section -->
+                <div class="settings-section-title">About</div>
+                
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Version</div>
+                    </div>
+                    <div class="settings-control">
+                        <span class="text-muted text-sm">4.43</span>
+                    </div>
                 </div>
-                <div class="footer-col">
-                    <h4>Apps</h4>
-                    <ul>
-                        <li><a href="#">iPhone</a></li>
-                        <li><a href="#">iPad</a></li>
-                        <li><a href="#">Android</a></li>
-                        <li><a href="#">Windows Phone</a></li>
-                    </ul>
+
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Facebook</div>
+                    </div>
+                    <div class="settings-control">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#4267B2" stroke="none"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.791-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </div>
                 </div>
-                <div class="footer-col">
-                    <h4>Help</h4>
-                    <ul>
-                        <li><a href="#">Help Center</a></li>
-                        <li><a href="#">Support Forums</a></li>
-                        <li><a href="#">Security</a></li>
-                    </ul>
+                
+                <div class="settings-item">
+                    <div>
+                        <div class="settings-label">Instagram</div>
+                    </div>
+                    <div class="settings-control">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#E1306C" stroke="none"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </div>
                 </div>
+
             </div>
-            
-            <div class="footer-bottom">
-                <div>© 2023 Duolingo. All rights reserved.</div>
-                <div>
-                    <span style="margin: 0 10px;">🐦</span>
-                    <span style="margin: 0 10px;">📘</span>
-                    <span style="margin: 0 10px;">📷</span>
-                </div>
+
+            <div class="settings-footer">
+                SmartTask Pro Enterprise
             </div>
         </div>
-    </footer>
+    </div>
 
-    <!-- JavaScript for Interactivity -->
+    <!-- TASK MODAL -->
+    <div id="task-modal" class="modal-overlay">
+        <div class="modal">
+            <h3 id="modal-title" style="margin-bottom: 1.5rem;">Edit Task</h3>
+            <input type="hidden" id="edit-task-id">
+            
+            <div class="form-group">
+                <label class="form-label">Task Title</label>
+                <input type="text" id="edit-title" class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Description</label>
+                <textarea id="edit-desc" class="form-input" rows="3"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                    <label class="form-label">Due Date</label>
+                    <input type="date" id="edit-date" class="form-input">
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label class="form-label">Time</label>
+                    <input type="time" id="edit-time" class="form-input">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group" style="flex: 1;">
+                    <label class="form-label">Priority</label>
+                    <select id="edit-priority" class="form-input">
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                        <option value="urgent">Urgent</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex: 1;">
+                    <label class="form-label">Category</label>
+                    <select id="edit-cat" class="form-input">
+                        <option value="general">General</option>
+                        <option value="work">Work</option>
+                        <option value="personal">Personal</option>
+                        <option value="study">Study</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" style="color: var(--danger); border-color: var(--danger);" onclick="app.tasks.delete(document.getElementById('edit-task-id').value); app.ui.closeModal()">Delete Task</button>
+                <button class="btn btn-secondary" onclick="app.calendar.exportICS()">Export .ics</button>
+                <button class="btn btn-primary" onclick="app.tasks.saveEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOCUS MODE OVERLAY -->
+    <div id="focus-overlay">
+        <div class="text-muted" style="margin-bottom: 1rem;">CURRENT FOCUS</div>
+        <div class="focus-task" id="focus-task-title">No Task Selected</div>
+        <div class="timer-display" id="focus-timer">25:00</div>
+        <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+            <button class="btn btn-primary" onclick="app.focus.toggleTimer()" id="focus-btn-toggle">Start</button>
+            <button class="btn btn-secondary" onclick="app.focus.stop()">Exit</button>
+        </div>
+    </div>
+
+    <!-- TOAST CONTAINER -->
+    <div class="toast-container" id="toast-container"></div>
+
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        /**
+         * SCRIPT.JS
+         * Enterprise Logic, Modular, Vanilla JS
+         */
+
+        // --- UTILITIES ---
+        const Utils = {
+            uuid: () => Date.now().toString(36) + Math.random().toString(36).substr(2),
             
-            // --- 1. Language Dropdown Logic ---
-            const languages = [
-                { code: 'en', name: 'English', flag: '🇺🇸' },
-                { code: 'es', name: 'Spanish', flag: '🇪🇸' },
-                { code: 'fr', name: 'French', flag: '🇫🇷' },
-                { code: 'de', name: 'German', flag: '🇩🇪' },
-                { code: 'ja', name: 'Japanese', flag: '🇯🇵' },
-                { code: 'it', name: 'Italian', flag: '🇮🇹' },
-                { code: 'ko', name: 'Korean', flag: '🇰🇷' },
-                { code: 'zh', name: 'Chinese', flag: '🇨🇳' },
-                { code: 'ru', name: 'Russian', flag: '🇷🇺' },
-                { code: 'pt', name: 'Portuguese', flag: '🇵🇹' },
-                { code: 'hi', name: 'Hindi', flag: '🇮🇳' }
-            ];
+            formatDate: (dateStr) => {
+                if(!dateStr) return '';
+                const d = new Date(dateStr);
+                return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            },
 
-            const dropdownBtn = document.getElementById('langDropdownBtn');
-            const dropdownMenu = document.getElementById('langMenu');
-            const selectedLangSpan = document.getElementById('selectedLang');
-            const arrow = dropdownBtn.querySelector('.arrow');
+            isOverdue: (dateStr) => {
+                if(!dateStr) return false;
+                const d = new Date(dateStr);
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                return d < today;
+            },
 
-            // Populate Dropdown
-            languages.forEach(lang => {
-                const item = document.createElement('div');
-                item.className = 'dropdown-item';
-                item.innerHTML = `<span style="margin-right:10px;">${lang.flag}</span> ${lang.name}`;
-                item.addEventListener('click', () => {
-                    selectLanguage(lang);
-                });
-                dropdownMenu.appendChild(item);
-            });
+            parseSmartInput: (text) => {
+                const result = { date: null, time: null, cleanText: text };
+                const lower = text.toLowerCase();
 
-            // Toggle Dropdown
-            dropdownBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                const isShown = dropdownMenu.classList.contains('show');
-                
-                if (isShown) {
-                    dropdownMenu.classList.remove('show');
-                    dropdownBtn.classList.remove('active');
-                    arrow.style.transform = 'rotate(0deg)';
-                } else {
-                    dropdownMenu.classList.add('show');
-                    dropdownBtn.classList.add('active');
-                    arrow.style.transform = 'rotate(180deg)';
+                if (lower.includes('today')) {
+                    result.date = new Date().toISOString().split('T')[0];
+                    result.cleanText = text.replace(/today/gi, '');
+                } else if (lower.includes('tomorrow')) {
+                    const d = new Date(); d.setDate(d.getDate() + 1);
+                    result.date = d.toISOString().split('T')[0];
+                    result.cleanText = text.replace(/tomorrow/gi, '');
                 }
-            });
 
-            // Close Dropdown when clicking outside
-            document.addEventListener('click', () => {
-                dropdownMenu.classList.remove('show');
-                dropdownBtn.classList.remove('active');
-                arrow.style.transform = 'rotate(0deg)';
-            });
+                if (lower.includes('morning')) {
+                    result.time = '09:00';
+                    result.cleanText = text.replace(/morning/gi, '');
+                } else if (lower.includes('afternoon')) {
+                    result.time = '13:00';
+                    result.cleanText = text.replace(/afternoon/gi, '');
+                } else if (lower.includes('evening')) {
+                    result.time = '18:00';
+                    result.cleanText = text.replace(/evening/gi, '');
+                }
 
-            function selectLanguage(lang) {
-                selectedLangSpan.innerHTML = `<span class="flag-icon">${lang.flag}</span> ${lang.name}`;
-                // In a real app, this would redirect or change content
-                console.log(`Selected Language: ${lang.name}`);
+                result.cleanText = result.cleanText.trim().replace(/\s+/g, ' ');
+                return result;
+            },
+
+            playSound: () => {
+                try {
+                    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                    const osc = ctx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, ctx.currentTime);
+                    osc.connect(ctx.destination);
+                    osc.start();
+                    osc.stop(ctx.currentTime + 0.1);
+                } catch(e) {}
             }
+        };
 
+        // --- AUTHENTICATION ---
+        const Auth = {
+            user: null,
+            tempPhoto: null,
 
-            // --- 2. Mobile Menu Logic ---
-            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-            const navLinks = document.getElementById('navLinks');
+            init() {
+                const storedUser = localStorage.getItem('smarttask_user');
+                if (storedUser) {
+                    this.user = JSON.parse(storedUser);
+                    this.finishLogin();
+                } else {
+                    document.getElementById('login-screen').style.display = 'flex';
+                }
+            },
 
-            mobileMenuBtn.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-                mobileMenuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
-            });
+            handlePhotoUpload(input) {
+                if (input.files && input.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        this.tempPhoto = e.target.result;
+                        const preview = document.getElementById('login-photo-preview');
+                        preview.src = this.tempPhoto;
+                        preview.style.display = 'block';
+                        document.getElementById('login-upload-icon').style.display = 'none';
+                    };
+                    reader.readAsDataURL(input.files[0]);
+                }
+            },
 
-            // --- 3. Button Ripple/Active Effects (Enhancing the CSS) ---
-            const buttons = document.querySelectorAll('.btn');
-            buttons.forEach(btn => {
-                btn.addEventListener('mousedown', () => {
-                    btn.style.transform = 'translateY(2px)';
+            googleLogin() {
+                // Simulation
+                const names = ["Alex Johnson", "Sam Smith", "Jordan Lee"];
+                const randomName = names[Math.floor(Math.random() * names.length)];
+                this.login(randomName, `https://ui-avatars.com/api/?name=${randomName.replace(' ', '+')}&background=4f46e5&color=fff`);
+            },
+
+            manualLogin() {
+                const name = document.getElementById('login-name').value.trim();
+                if (!name) {
+                    alert('Please enter your name');
+                    return;
+                }
+                const photo = this.tempPhoto || `https://ui-avatars.com/api/?name=${name.replace(' ', '+')}&background=random`;
+                this.login(name, photo);
+            },
+
+            login(name, photo) {
+                this.user = { name, photo };
+                localStorage.setItem('smarttask_user', JSON.stringify(this.user));
+                this.finishLogin();
+            },
+
+            finishLogin() {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('app').style.display = 'flex';
+                
+                const avatar = document.getElementById('user-avatar');
+                avatar.innerHTML = '';
+                const img = document.createElement('img');
+                img.src = this.user.photo;
+                img.style.width = '100%'; img.style.height = '100%'; img.style.objectFit = 'cover';
+                avatar.appendChild(img);
+
+                app.initInternal();
+            }
+        };
+
+        // --- STORE (LocalStorage) ---
+        const Store = {
+            key: 'smarttask_v2',
+            data: {
+                tasks: [],
+                settings: { theme: 'system' }, // Default is System
+                stats: { streak: 0, lastActive: null }
+            },
+            init() {
+                const saved = localStorage.getItem(this.key);
+                if (saved) {
+                    this.data = JSON.parse(saved);
+                    if (!this.data.settings) this.data.settings = { theme: 'system' };
+                } else {
+                    // Seed data
+                    this.data.tasks = [
+                        { id: Utils.uuid(), title: 'Welcome to SmartTask Pro', desc: 'Try adding a task with a date and time!', dueDate: new Date().toISOString().split('T')[0], dueTime: '10:00', priority: 'high', category: 'general', completed: false, createdAt: Date.now() }
+                    ];
+                    this.save();
+                }
+                this.applyTheme();
+            },
+            save() {
+                localStorage.setItem(this.key, JSON.stringify(this.data));
+            },
+            setTheme(val) {
+                this.data.settings.theme = val;
+                this.save();
+                this.applyTheme();
+            },
+            applyTheme() {
+                const pref = this.data.settings.theme;
+                const isSystemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+                // Remove existing class to reset
+                document.body.classList.remove('dark-mode');
+
+                if (pref === 'dark' || (pref === 'system' && isSystemDark)) {
+                    document.body.classList.add('dark-mode');
+                }
+                
+                // Update select box if settings is open
+                const select = document.getElementById('theme-select');
+                if(select) select.value = pref;
+            }
+        };
+
+        // --- TASK MANAGER ---
+        const TaskManager = {
+            filter: 'all', 
+
+            getFiltered() {
+                let tasks = Store.data.tasks;
+                const today = new Date().toISOString().split('T')[0];
+
+                if (this.filter === 'today') {
+                    return tasks.filter(t => t.dueDate === today && !t.completed);
+                }
+                if (this.filter === 'upcoming') {
+                    return tasks.filter(t => t.dueDate > today && !t.completed);
+                }
+                if (this.filter === 'overdue') {
+                    return tasks.filter(t => Utils.isOverdue(t.dueDate) && !t.completed);
+                }
+                return tasks.sort((a, b) => {
+                    if (a.completed !== b.completed) return a.completed - b.completed;
+                    if (a.dueDate !== b.dueDate) return a.dueDate ? -1 : 1;
+                    return b.createdAt - a.createdAt;
                 });
-                btn.addEventListener('mouseup', () => {
-                    btn.style.transform = 'translateY(0)';
+            },
+
+            add(task) {
+                Store.data.tasks.unshift(task);
+                Store.save();
+                app.ui.renderList();
+                app.ui.showToast('Task added successfully', 'success');
+                app.analyzer.update();
+            },
+
+            update(id, updates) {
+                const task = Store.data.tasks.find(t => t.id === id);
+                if (task) {
+                    Object.assign(task, updates);
+                    Store.save();
+                    app.ui.renderList();
+                    app.ui.renderKanban();
+                    app.analyzer.update();
+                }
+            },
+
+            delete(id) {
+                if(!id) return;
+                const task = Store.data.tasks.find(t => t.id === id);
+                if(confirm(`Delete "${task ? task.title : 'this task'}"?`)) {
+                    Store.data.tasks = Store.data.tasks.filter(t => t.id !== id);
+                    Store.save();
+                    app.ui.renderList();
+                    app.ui.renderKanban();
+                    app.ui.showToast('Task deleted', 'info');
+                    app.analyzer.update();
+                }
+            },
+
+            toggleComplete(id) {
+                const task = Store.data.tasks.find(t => t.id === id);
+                if (task) {
+                    task.completed = !task.completed;
+                    task.completedAt = task.completed ? Date.now() : null;
+                    Store.save();
+                    app.ui.renderList();
+                    app.ui.renderKanban();
+                    app.analyzer.update();
+                    if(task.completed) Utils.playSound();
+                }
+            },
+
+            addFromInput() {
+                const input = document.getElementById('new-task-title');
+                const priority = document.getElementById('new-task-priority').value;
+                const cat = document.getElementById('new-task-cat').value;
+                const rawText = input.value.trim();
+                const dateVal = document.getElementById('new-task-date').value;
+                const timeVal = document.getElementById('new-task-time').value;
+                
+                if (!rawText && !dateVal) {
+                    app.ui.showToast('Please enter a task title or date', 'error');
+                    return;
+                }
+
+                const parsed = Utils.parseSmartInput(rawText);
+
+                const newTask = {
+                    id: Utils.uuid(),
+                    title: parsed.cleanText || rawText || 'Untitled Task',
+                    desc: '',
+                    dueDate: dateVal || parsed.date,
+                    dueTime: timeVal || parsed.time,
+                    priority: priority,
+                    category: cat,
+                    completed: false,
+                    createdAt: Date.now()
+                };
+
+                this.add(newTask);
+                input.value = '';
+                document.getElementById('new-task-date').value = '';
+                document.getElementById('new-task-time').value = '';
+            },
+
+            setFilter(type) {
+                this.filter = type;
+                document.querySelectorAll('[id^="filter-"]').forEach(b => {
+                    b.classList.remove('active', 'btn-primary'); 
+                    b.style.background = '';
+                    b.style.color = '';
                 });
-                btn.addEventListener('mouseleave', () => {
-                    btn.style.transform = 'translateY(0)';
+                const btn = document.getElementById(`filter-${type}`);
+                if(btn) {
+                    btn.classList.add('btn-primary'); 
+                    btn.style.color = 'white';
+                }
+                app.ui.renderList();
+            }
+        };
+
+        // --- ANALYTICS & SMART ENGINE ---
+        const Analyzer = {
+            update() {
+                const tasks = Store.data.tasks;
+                const total = tasks.length;
+                const completed = tasks.filter(t => t.completed).length;
+                const overdue = tasks.filter(t => !t.completed && Utils.isOverdue(t.dueDate)).length;
+                
+                document.getElementById('stat-total').innerText = total;
+                document.getElementById('stat-completed').innerText = completed;
+                document.getElementById('stat-streak').innerText = Store.data.stats.streak;
+                
+                const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+                document.getElementById('stat-progress').style.width = `${percent}%`;
+
+                this.checkAssistant(overdue, completed, total);
+            },
+
+            checkAssistant(overdue, completed, total) {
+                const panel = document.getElementById('smart-assistant');
+                const title = document.getElementById('assistant-title');
+                const msg = document.getElementById('assistant-msg');
+                
+                if (overdue > 0) {
+                    panel.style.display = 'flex';
+                    title.innerText = "Action Required";
+                    msg.innerText = `You have ${overdue} overdue tasks. Get back on track!`;
+                } else if (completed > 0 && overdue === 0) {
+                    panel.style.display = 'flex';
+                    title.innerText = "On Track";
+                    msg.innerText = "Great job! You are managing your tasks well.";
+                } else {
+                    panel.style.display = 'none';
+                }
+            }
+        };
+
+        // --- CALENDAR ---
+        const Calendar = {
+            currentDate: new Date(),
+            
+            render() {
+                const year = this.currentDate.getFullYear();
+                const month = this.currentDate.getMonth();
+                const todayStr = new Date().toISOString().split('T')[0];
+                
+                document.getElementById('cal-month-year').innerText = 
+                    new Date(year, month).toLocaleString('default', { month: 'long', year: 'numeric' });
+
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                
+                const grid = document.getElementById('calendar-grid');
+                grid.innerHTML = '';
+
+                ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].forEach(d => {
+                    grid.innerHTML += `<div class="cal-header">${d}</div>`;
                 });
-            });
-        });
+
+                for(let i=0; i<firstDay; i++) {
+                    grid.innerHTML += `<div class="cal-cell" style="background:var(--bg-input); opacity: 0.3;"></div>`;
+                }
+
+                for(let i=1; i<=daysInMonth; i++) {
+                    const dateStr = `${year}-${String(month+1).padStart(2,'0')}-${String(i).padStart(2,'0')}`;
+                    const dayTasks = Store.data.tasks.filter(t => t.dueDate === dateStr && !t.completed);
+                    
+                    let dots = dayTasks.map(t => 
+                        `<span class="cal-task-dot" style="background:${t.priority === 'urgent' ? 'var(--danger)' : 'var(--primary)'}"></span>`
+                    ).join('');
+
+                    const isToday = dateStr === todayStr ? 'today' : '';
+
+                    grid.innerHTML += `
+                        <div class="cal-cell ${isToday}" onclick="app.calendar.selectDate('${dateStr}')">
+                            <span class="cal-date">${i}</span>
+                            <div>${dots}</div>
+                        </div>
+                    `;
+                }
+            },
+
+            changeMonth(delta) {
+                this.currentDate.setMonth(this.currentDate.getMonth() + delta);
+                this.render();
+            },
+
+            selectDate(dateStr) {
+                app.router.navigate('list');
+                app.ui.showToast(`Selected date: ${dateStr}.`, 'info');
+            },
+
+            exportICS() {
+                const id = document.getElementById('edit-task-id').value;
+                const task = Store.data.tasks.find(t => t.id === id);
+                if(!task || !task.dueDate) return;
+
+                const dateStr = task.dueDate.replace(/-/g, '');
+                const timeStr = task.dueTime ? task.dueTime.replace(':', '') : '090000';
+                const endStr = task.dueTime ? (parseInt(task.dueTime.split(':')[0])+1).toString().padStart(2,'0') + task.dueTime.substr(2) : '100000';
+
+                const icsMsg = [
+                    `BEGIN:VCALENDAR`,
+                    `VERSION:2.0`,
+                    `BEGIN:VEVENT`,
+                    `DTSTART:${dateStr}T${timeStr}Z`,
+                    `DTEND:${dateStr}T${endStr}Z`,
+                    `SUMMARY:${task.title}`,
+                    `DESCRIPTION:${task.desc || 'No description'}`,
+                    `END:VEVENT`,
+                    `END:VCALENDAR`
+                ].join('\r\n');
+
+                const blob = new Blob([icsMsg], { type: 'text/calendar;charset=utf-8' });
+                const link = document.createElement('a');
+                link.href = window.URL.createObjectURL(blob);
+                link.setAttribute('download', 'task.ics');
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }
+        };
+
+        // --- FOCUS MODE ---
+        const FocusMode = {
+            timerInterval: null,
+            secondsLeft: 25 * 60,
+            isActive: false,
+
+            start() {
+                const task = Store.data.tasks.find(t => !t.completed);
+                if(task) document.getElementById('focus-task-title').innerText = task.title;
+                document.getElementById('focus-overlay').classList.add('active');
+                this.updateDisplay();
+            },
+
+            stop() {
+                document.getElementById('focus-overlay').classList.remove('active');
+                this.pause();
+            },
+
+            toggleTimer() {
+                if(this.isActive) this.pause();
+                else this.resume();
+            },
+
+            resume() {
+                this.isActive = true;
+                document.getElementById('focus-btn-toggle').innerText = 'Pause';
+                this.timerInterval = setInterval(() => {
+                    this.secondsLeft--;
+                    this.updateDisplay();
+                    if(this.secondsLeft <= 0) {
+                        this.pause();
+                        Utils.playSound();
+                        app.ui.showToast('Focus session complete!', 'success');
+                    }
+                }, 1000);
+            },
+
+            pause() {
+                this.isActive = false;
+                document.getElementById('focus-btn-toggle').innerText = 'Start';
+                clearInterval(this.timerInterval);
+            },
+
+            updateDisplay() {
+                const m = Math.floor(this.secondsLeft / 60).toString().padStart(2, '0');
+                const s = (this.secondsLeft % 60).toString().padStart(2, '0');
+                document.getElementById('focus-timer').innerText = `${m}:${s}`;
+            }
+        };
+
+        // --- UI CONTROLLER ---
+        const UI = {
+            timeInterval: null,
+
+            startTime() {
+                this.updateClock();
+                this.timeInterval = setInterval(() => this.updateClock(), 1000 * 60);
+            },
+
+            updateClock() {
+                const now = new Date();
+                const datePart = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+                const timePart = now.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                document.getElementById('current-date').innerText = `${datePart} • ${timePart}`;
+            },
+
+            renderList() {
+                const container = document.getElementById('task-list-container');
+                container.innerHTML = '';
+                const tasks = TaskManager.getFiltered();
+
+                if(tasks.length === 0) {
+                    container.innerHTML = `<div style="text-align:center; padding: 2rem; color: var(--text-muted);">No tasks found. Enjoy your day!</div>`;
+                    return;
+                }
+
+                tasks.forEach(task => {
+                    const el = document.createElement('div');
+                    el.className = `task-item ${task.completed ? 'completed' : ''} ${Utils.isOverdue(task.dueDate) && !task.completed ? 'overdue' : ''}`;
+                    
+                    el.innerHTML = `
+                        <div class="checkbox" onclick="app.tasks.toggleComplete('${task.id}')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin:="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </div>
+                        <div class="task-content">
+                            <div class="task-title">${task.title}</div>
+                            <div class="task-meta">
+                                <span class="meta-tag">
+                                    <span class="priority-badge p-${task.priority}"></span>
+                                    ${task.priority}
+                                </span>
+                                ${task.dueDate ? `<span class="meta-tag">📅 ${Utils.formatDate(task.dueDate)} ${task.dueTime || ''}</span>` : ''}
+                                <span class="meta-tag">#${task.category}</span>
+                            </div>
+                        </div>
+                        <div class="task-actions">
+                            <button class="action-btn" onclick="app.ui.openEdit('${task.id}')">✎</button>
+                            <button class="action-btn delete" onclick="app.tasks.delete('${task.id}')">🗑</button>
+                        </div>
+                    `;
+                    container.appendChild(el);
+                });
+            },
+
+            renderKanban() {
+                const cols = {
+                    todo: document.getElementById('col-todo'),
+                    doing: document.getElementById('col-doing'),
+                    done: document.getElementById('col-done')
+                };
+                
+                if(!document.getElementById('col-todo')) {
+                    const board = document.getElementById('kanban-container');
+                    board.innerHTML = `
+                        <div class="kanban-col" id="col-todo"><div class="col-header">To Do <span class="col-count">0</span></div></div>
+                        <div class="kanban-col" id="col-doing"><div class="col-header">In Progress <span class="col-count">0</span></div></div>
+                        <div class="kanban-col" id="col-done"><div class="col-header">Done <span class="col-count">0</span></div></div>
+                    `;
+                }
+
+                const counts = { todo: 0, doing: 0, done: 0 };
+                Store.data.tasks.forEach(task => {
+                    const status = task.completed ? 'done' : (task.priority === 'high' || task.priority === 'urgent' ? 'doing' : 'todo');
+                    counts[status]++;
+                    
+                    const col = document.getElementById(`col-${status}`);
+                    if(!col.querySelector(`[data-id="${task.id}"]`)) {
+                        const div = document.createElement('div');
+                        div.className = 'task-item';
+                        div.setAttribute('data-id', task.id);
+                        div.draggable = true;
+                        div.style.marginBottom = '0.5rem';
+                        div.innerHTML = `
+                            <div class="task-content">
+                                <div class="task-title">${task.title}</div>
+                                <div class="task-meta">${task.dueDate || 'No Date'}</div>
+                            </div>
+                        `;
+                        div.addEventListener('dragstart', () => div.classList.add('dragging'));
+                        div.addEventListener('dragend', () => div.classList.remove('dragging'));
+                        col.appendChild(div);
+                    }
+                });
+
+                document.querySelector('#col-todo .col-count').innerText = counts.todo;
+                document.querySelector('#col-doing .col-count').innerText = counts.doing;
+                document.querySelector('#col-done .col-count').innerText = counts.done;
+            },
+
+            openEdit(id) {
+                const task = Store.data.tasks.find(t => t.id === id);
+                if(!task) return;
+
+                document.getElementById('edit-task-id').value = task.id;
+                document.getElementById('edit-title').value = task.title;
+                document.getElementById('edit-desc').value = task.desc || '';
+                document.getElementById('edit-date').value = task.dueDate || '';
+                document.getElementById('edit-time').value = task.dueTime || '';
+                document.getElementById('edit-priority').value = task.priority;
+                document.getElementById('edit-cat').value = task.category;
+                
+                document.getElementById('task-modal').classList.add('open');
+            },
+
+            closeModal() {
+                document.getElementById('task-modal').classList.remove('open');
+            },
+
+            openSettings() {
+                document.getElementById('settings-modal').classList.add('open');
+                document.getElementById('theme-select').value = Store.data.settings.theme;
+            },
+
+            closeSettings() {
+                document.getElementById('settings-modal').classList.remove('open');
+            },
+
+            showToast(msg, type='info') {
+                const container = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = `toast ${type}`;
+                toast.innerHTML = `<span>${msg}</span>`;
+                container.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+            }
+        };
+
+        // --- ROUTER ---
+        const Router = {
+            navigate(viewId) {
+                document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+                document.getElementById(`view-${viewId}`).classList.add('active');
+                
+                document.querySelectorAll('aside nav button').forEach(b => b.classList.remove('active'));
+                const navBtn = document.getElementById(`nav-${viewId}`);
+                if(navBtn) navBtn.classList.add('active');
+
+                if(viewId === 'list') app.ui.renderList();
+                if(viewId === 'kanban') app.ui.renderKanban();
+                if(viewId === 'calendar') app.calendar.render();
+                if(viewId === 'analytics') app.analyzer.update();
+                
+                if(window.innerWidth < 768) {
+                    document.getElementById('sidebar').classList.remove('open');
+                }
+            }
+        };
+
+        // --- APP CONTROLLER ---
+        const app = {
+            init() {
+                Auth.init();
+            },
+
+            initInternal() {
+                Store.init();
+                this.ui.startTime();
+
+                app.ui.renderList();
+                app.ui.renderKanban();
+                app.analyzer.update();
+
+                document.getElementById('new-task-title').addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') app.tasks.addFromInput();
+                });
+
+                const cols = document.querySelectorAll('.kanban-col');
+                cols.forEach(col => {
+                    col.addEventListener('dragover', e => {
+                        e.preventDefault();
+                        const afterElement = getDragAfterElement(col, e.clientY);
+                        const draggable = document.querySelector('.dragging');
+                        if (afterElement == null) {
+                            col.appendChild(draggable);
+                        } else {
+                            col.insertBefore(draggable, afterElement);
+                        }
+                    });
+                });
+            },
+            auth: Auth,
+            store: Store,
+            tasks: TaskManager,
+            ui: UI,
+            router: Router,
+            calendar: Calendar,
+            analyzer: Analyzer,
+            focus: FocusMode
+        };
+
+        function getDragAfterElement(container, y) {
+            const draggableElements = [...container.querySelectorAll('.task-item:not(.dragging)')];
+            return draggableElements.reduce((closest, child) => {
+                const box = child.getBoundingClientRect();
+                const offset = y - box.top - box.height / 2;
+                if (offset < 0 && offset > closest.offset) {
+                    return { offset: offset, element: child };
+                } else {
+                    return closest;
+                }
+            }, { offset: Number.NEGATIVE_INFINITY }).element;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => app.init());
+
     </script>
 </body>
 </html>
